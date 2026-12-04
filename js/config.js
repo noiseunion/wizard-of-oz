@@ -7,13 +7,6 @@ window.SITE = {
   season: "Dates to be announced",
   venue: "Venue to be announced",
 
-  // Shown on the home page, in order, as stops along the road.
-  keyDates: [
-    { label: "Auditions", when: "To be announced", note: "Everyone who wants a part needs to audition." },
-    { label: "First rehearsal", when: "To be announced", note: "" },
-    { label: "Tech week", when: "To be announced", note: "Required for all cast and crew." },
-    { label: "Performances", when: "To be announced", note: "All performances are required." }
-  ],
 
   // Short notices on the home page. Newest first. Example:
   // { date: "Jan 12", text: "Cast list is posted." }
@@ -29,6 +22,17 @@ window.SITE = {
   // under "Integrate calendar". It usually looks like an email address.
   calendarId: "c_711134577cf726514110270d292d9e704ebab87f3a880ab5897eeb1b784d1651@group.calendar.google.com",
   timezone: "America/Chicago",
+
+  // Key dates on the home page come from the calendar: every upcoming event
+  // with this colour label becomes a stop on the road. The section is hidden
+  // when there are none. Use Google's colour name: Tomato, Flamingo,
+  // Tangerine, Banana, Sage, Basil, Peacock, Blueberry, Lavender, Grape or
+  // Graphite. Needs googleApiKey below.
+  keyDateColor: "",
+
+  // A Google API key limited to this site's address and to the Calendar and
+  // Drive APIs. It only reads what is already public.
+  googleApiKey: "",
 
   // Rehearsal materials: one Drive folder per section. The ID is the last
   // part of the folder's address (drive.google.com/drive/folders/THIS_PART).

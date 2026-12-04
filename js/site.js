@@ -80,17 +80,68 @@
     });
   }
 
-  // ---- Home: key dates and announcements ----
-  function home() {
-    var list = byId("key-dates");
-    if (list) {
-      (S.keyDates || []).forEach(function (k) {
-        list.appendChild(el("li", {},
-          el("h3", { text: k.label }),
-          el("p", { class: "when", text: k.when }),
-          k.note ? el("p", { class: "note", text: k.note }) : null));
-      });
+  // ---- Home: key dates, read from labelled calendar events ----
+  var COLORS = { lavender: "1", sage: "2", grape: "3", flamingo: "4", banana: "5", tangerine: "6",
+    peacock: "7", graphite: "8", blueberry: "9", basil: "10", tomato: "11" };
+
+  function fmt(date, opts) {
+    opts.timeZone = opts.timeZone || S.timezone || "America/Chicago";
+    return new Intl.DateTimeFormat("en-US", opts).format(date);
+  }
+  var DAY = { weekday: "short", month: "short", day: "numeric" };
+  var TIME = { hour: "numeric", minute: "2-digit" };
+
+  function when(ev) {
+    if (ev.start.date) { // all-day; Google's end date is the day after the last day
+      var first = new Date(ev.start.date + "T12:00:00Z");
+      var last = new Date(new Date(ev.end.date + "T12:00:00Z").getTime() - 864e5);
+      var a = fmt(first, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+      var b = fmt(last, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+      return a === b ? a : a + " to " + b;
     }
+    var start = new Date(ev.start.dateTime), end = new Date(ev.end.dateTime);
+    var sameDay = fmt(start, DAY) === fmt(end, DAY);
+    return fmt(start, DAY) + ", " + fmt(start, TIME) + " to " +
+      (sameDay ? "" : fmt(end, DAY) + ", ") + fmt(end, TIME);
+  }
+
+  function plain(html) {
+    var doc = new DOMParser().parseFromString(String(html || "").replace(/<br\s*\/?>/gi, "\n"), "text/html");
+    return (doc.body.textContent || "").trim();
+  }
+
+  function keyDates() {
+    var section = byId("key-dates-section"), list = byId("key-dates");
+    var colorId = COLORS[String(S.keyDateColor || "").toLowerCase()];
+    if (!section || !list || !S.googleApiKey || !S.calendarId || !colorId) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var url = "https://www.googleapis.com/calendar/v3/calendars/" + encodeURIComponent(S.calendarId) +
+      "/events?singleEvents=true&orderBy=startTime&maxResults=250" +
+      "&timeMin=" + encodeURIComponent(today.toISOString()) +
+      "&fields=" + encodeURIComponent("items(summary,description,location,start,end,colorId)") +
+      "&key=" + encodeURIComponent(S.googleApiKey);
+    fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var events = (data.items || []).filter(function (ev) {
+          return ev.colorId === colorId && ev.start && ev.end;
+        });
+        if (!events.length) return; // nothing labelled: the section stays hidden
+        events.forEach(function (ev) {
+          var note = plain(ev.description);
+          list.appendChild(el("li", {},
+            el("h3", { text: ev.summary || "Untitled" }),
+            el("p", { class: "when", text: when(ev) }),
+            ev.location ? el("p", { class: "note", text: ev.location }) : null,
+            note ? el("p", { class: "note", text: note }) : null));
+        });
+        section.hidden = false;
+      })
+      .catch(function (e) { if (window.console) console.warn("Key dates could not be loaded", e); });
+  }
+
+  // ---- Home: announcements ----
+  function home() {
     var box = byId("announcements");
     if (box && (S.announcements || []).length) {
       var ul = el("ul", { class: "notices" });
@@ -232,5 +283,5 @@
     });
   }
 
-  chrome(); road(); home(); cast(); schedule(); materials();
+  chrome(); road(); home(); keyDates(); cast(); schedule(); materials();
 })();

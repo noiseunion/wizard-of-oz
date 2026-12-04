@@ -10,7 +10,8 @@ materials and a summary of the show.
 | Cast list | Directors | Edit the Google Sheet |
 | Schedule | Directors | Add events to the Google Calendar |
 | Rehearsal materials | Directors | Add files to the Drive folders |
-| Welcome text, key dates, announcements, look | Site owner | Ask Claude |
+| Key dates on the home page | Directors | Give a calendar event the key-date colour label |
+| Welcome text, announcements, look | Site owner | Ask Claude |
 
 ## Connecting the Google pieces
 
@@ -25,6 +26,11 @@ address (`docs.google.com/spreadsheets/d/THIS_PART/edit`) into `castSheetId`.
 **Schedule.** Create a Google Calendar for the show. In its settings, turn on
 "Make available to public", then copy the Calendar ID from "Integrate
 calendar" into `calendarId`.
+
+**Key dates.** The home page lists every upcoming calendar event that has
+the colour named in `keyDateColor`, and hides the section when there are
+none. It needs `googleApiKey`: a Google Cloud API key restricted to this
+site's address and to the Google Calendar API.
 
 **Rehearsal materials.** Create one Drive folder per section and share each
 as "Anyone with the link: Viewer". Copy the ID from the folder's address

@@ -134,7 +134,7 @@ main { padding: 3rem var(--gutter) 5rem; }
   box-shadow: 0 0 0 3px var(--mist);
 }
 .dates .when { font-size: 1.1875rem; margin-top: 0.15rem; }
-.dates .note { margin-top: 0.15rem; color: #3d564d; }
+.dates .note { margin-top: 0.15rem; color: #3d564d; white-space: pre-line; }
 
 .notices { list-style: none; padding: 0; margin: 1.25rem 0 0; max-width: var(--measure); }
 .notices li { background: var(--white); padding: 0.85rem 1.1rem; margin-top: 0.5rem; }

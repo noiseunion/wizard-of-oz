@@ -5,7 +5,7 @@ window.SITE = {
   companyUrl: "https://www.dlccc.org/holmes-theatre/", // the footer links the company name here
   show: "The Wizard of Oz",
   season: "Dates to be announced",
-  venue: "Venue to be announced",
+  venue: "The Historic Holmes Theatre",
 
 
   // Announcements on the home page: a Google Sheet with a header row of

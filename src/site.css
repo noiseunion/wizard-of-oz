@@ -111,22 +111,26 @@
     100% { background-position: -60% 0; }
   }
 
-  /* Key dates: stops along the road, with a poppy at each stop */
-  .dates { position: relative; margin-top: 1.75rem; }
-  .dates::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 26px;
-    background:
-      repeating-linear-gradient(to bottom, transparent 0 16px, var(--color-mist) 16px 18px),
-      var(--color-gold);
-  }
+  /* Key dates: a poppy at each stop. The yellow brick road runs from each
+     poppy to the next, so it ends at the last one and a single key date has
+     no road at all. */
+  .dates { margin-top: 1.75rem; }
   .dates > li { position: relative; padding: 0 0 2rem 3.5rem; }
-  .dates > li:last-child { padding-bottom: 0.5rem; }
+  .dates > li:last-of-type { padding-bottom: 0.5rem; }
   .dates > li::before {
-    content: ""; position: absolute; left: 1px; top: 0.1rem;
+    content: ""; position: absolute; left: 1px; top: 0.1rem; z-index: 1;
     width: 24px; height: 24px; border-radius: 50%;
     background: radial-gradient(circle, var(--color-ink) 0 22%, var(--color-poppy) 24%);
     box-shadow: 0 0 0 3px var(--color-mist);
   }
+  .dates > li::after {
+    content: ""; position: absolute; left: 0; width: 26px;
+    top: calc(0.1rem + 12px); bottom: calc(-0.1rem - 12px);
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 16px, var(--color-mist) 16px 18px),
+      var(--color-gold);
+  }
+  .dates > li:last-of-type::after { content: none; }
 
   @media (prefers-reduced-motion: reduce) {
     .hero::before, .hero::after, .logo::after { animation: none; }

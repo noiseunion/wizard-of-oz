@@ -12,31 +12,31 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header id="site-header"></header>
-<div class="hero">
+<header id="site-header" class="bg-deep"></header>
+<div class="hero relative min-h-[min(34rem,80vh)] overflow-hidden bg-emerald px-gutter py-[clamp(3rem,9vw,6.5rem)] text-white">
   <svg id="road" viewBox="0 0 400 400" aria-hidden="true"></svg>
-  <div class="hero-text">
-    <p class="presents"><span data-company></span> presents</p>
-    <h1><span class="logo"><img src="wizard-of-oz-text-logo.svg#svgView(viewBox(340,25,720,365))" alt="The Wizard of Oz" width="720" height="365"></span></h1>
-    <p class="facts"><span data-season></span><span data-venue></span></p>
-    <div class="actions">
-      <a class="button" href="cast.html">See the cast list</a>
-      <a class="button quiet" href="schedule.html">See the schedule</a>
+  <div class="relative z-2 max-w-[34rem] [text-shadow:0_1px_10px_rgba(4,40,30,0.55)]">
+    <p class="mt-0 mb-4 text-lg"><span data-company></span> presents</p>
+    <h1><span class="logo relative -ml-[2%] block w-[min(100%,36rem)]"><img class="block h-auto w-full" src="wizard-of-oz-text-logo.svg#svgView(viewBox(340,25,720,365))" alt="The Wizard of Oz" width="720" height="365"></span></h1>
+    <p class="mt-6 text-[1.1875rem]"><span class="block" data-season></span><span class="block" data-venue></span></p>
+    <div class="mt-8 flex flex-wrap gap-3 [text-shadow:none]">
+      <a class="inline-block rounded-[3px] bg-gold px-5 py-[0.7rem] font-semibold text-ink no-underline hover:bg-white hover:text-ink focus-visible:outline-white" href="cast.html">See the cast list</a>
+      <a class="inline-block rounded-[3px] px-5 py-[0.7rem] font-semibold text-white no-underline shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-ink focus-visible:outline-white" href="schedule.html">See the schedule</a>
     </div>
   </div>
 </div>
-<main class="home">
-  <div class="home-main">
-    <p class="lede">Welcome, cast, crew and families. This site is where the directors post the cast list, the rehearsal schedule and everything you need to practice at home.</p>
+<main class="items-start gap-x-[clamp(2.5rem,6vw,5rem)] px-gutter pt-12 pb-20 min-[900px]:grid min-[900px]:grid-cols-[minmax(0,40rem)_minmax(18rem,26rem)]">
+  <div>
+    <p class="mt-0 text-[1.1875rem]">Welcome, cast, crew and families. This site is where the directors post the cast list, the rehearsal schedule and everything you need to practice at home.</p>
     <p>Before you audition, look over the full schedule and make sure you can commit to it.</p>
     <section id="announcements" hidden></section>
   </div>
   <section id="key-dates-section" hidden>
-    <h2>Key dates</h2>
+    <h2 class="min-[900px]:mt-0">Key dates</h2>
     <ol class="dates" id="key-dates"></ol>
   </section>
 </main>
-<footer id="site-footer"></footer>
+<footer id="site-footer" class="bg-deep px-gutter py-8 text-[0.9375rem] text-white"></footer>
 <script>
 // Load settings and scripts fresh on every visit, so a published change
 // shows up straight away instead of after the browser's cache expires.

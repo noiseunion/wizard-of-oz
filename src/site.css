@@ -1,0 +1,134 @@
+/* Source for css/site.css. After changing this file, or any class names in
+   the HTML or js/site.js, run `npm run build` to regenerate css/site.css. */
+@import "tailwindcss";
+
+@theme {
+  --color-emerald: #0b5d46;
+  --color-deep: #07382b;
+  --color-ink: #0a241c;
+  --color-gold: #f0be2e;
+  --color-poppy: #d4352a;
+  --color-gingham: #4e86c6;
+  --color-mist: #eef5ef;
+  --color-moss: #3d564d;
+  --color-rule: #c9dccf;
+
+  --font-display: "Limelight", "Rockwell", Georgia, serif;
+  --font-body: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --spacing-gutter: clamp(1.25rem, 5vw, 3rem); /* px-gutter */
+  --container-measure: 40rem; /* max-w-measure */
+}
+
+/* Defaults for plain page text, so the HTML pages stay readable. Utility
+   classes on an element override these. */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-mist font-body text-[1.0625rem] leading-[1.6] text-ink; }
+  a { @apply text-emerald underline underline-offset-[0.15em] hover:text-poppy; }
+  :focus-visible { outline: 3px solid var(--color-poppy); outline-offset: 3px; border-radius: 2px; }
+  h1, h2 { @apply font-display leading-[1.1] font-normal text-emerald; }
+  h1 { @apply text-[clamp(2.25rem,7vw,3.5rem)]; }
+  h2 { @apply mt-12 text-[1.625rem]; }
+  h3 { @apply text-lg font-bold; }
+  p { @apply mt-3 max-w-measure; }
+}
+
+/* One-off pieces that are drawings or animations rather than layout. */
+@layer components {
+  /* Dorothy's blue gingham, from the 1900 book */
+  .gingham {
+    height: 12px;
+    background:
+      linear-gradient(90deg, rgba(78, 134, 198, 0.6) 50%, transparent 50%) 0 0 / 12px 12px,
+      linear-gradient(rgba(78, 134, 198, 0.6) 50%, transparent 50%) 0 0 / 12px 12px,
+      white;
+  }
+
+  /* Slow emerald shimmer behind the hero. Brightest tone stays dark enough
+     for white text to read on top of it. */
+  .hero::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 200%;
+    background: linear-gradient(115deg,
+      #084a38 0%, #0b5d46 14%, #11805a 24%, #0e6e4f 27%, #11805a 30%, #0b5d46 40%,
+      #084a38 52%, #0b5d46 64%, #11805a 76%, #0e6e4f 79%, #11805a 82%, #0b5d46 92%, #084a38 100%);
+    animation: shimmer 9s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes shimmer { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Holographic foil: a soft pastel rainbow streak blended over the emerald,
+     drifting on its own and following the pointer. The clear gaps let the
+     emerald show through between passes. */
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: repeating-linear-gradient(115deg,
+      transparent 0%, transparent 14%,
+      #ff7fa3 20%, #ffb45e 24%, #ffe866 28%, #6fe8a0 32%, #6fc8ff 36%, #a58bff 40%, #ff8fe0 44%,
+      transparent 50%, transparent 60%);
+    background-size: 220% 220%;
+    background-position: var(--hx, 0%) var(--hy, 0%);
+    mix-blend-mode: screen; opacity: 0.34;
+    animation: holo 16s ease-in-out infinite alternate;
+  }
+  .hero.holo-live::after { animation: none; }
+  @keyframes holo {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+  }
+
+  /* The spiral start of the yellow brick road */
+  #road {
+    position: absolute; top: 50%; right: 2rem; z-index: 1;
+    width: min(30rem, 62vw); aspect-ratio: 1; overflow: visible;
+    transform: translateY(-50%);
+  }
+  .road-base { fill: none; stroke: var(--color-gold); stroke-width: 30; }
+  .road-joints { fill: none; stroke: var(--color-deep); stroke-width: 30; stroke-dasharray: 2 17; }
+  @media (max-width: 860px) {
+    #road { opacity: 0.22; right: -6rem; width: 30rem; }
+  }
+
+  /* A band of light that sweeps across the logo lettering every few seconds.
+     The logo file itself is the mask, sized and placed to match the cropped
+     view the image shows, so the light only lands on the letters. */
+  .logo::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg,
+      transparent 44%, rgba(255, 200, 225, 0.5) 47%, rgba(255, 255, 255, 1) 50%,
+      rgba(180, 230, 255, 0.5) 53%, transparent 56%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 160% 0;
+    -webkit-mask: url("../wizard-of-oz-text-logo.svg") 50% 100% / 194.444% auto no-repeat;
+    mask: url("../wizard-of-oz-text-logo.svg") 50% 100% / 194.444% auto no-repeat;
+    /* Luminance keeps the light off the dark drop shadow and makes it
+       strongest on the gold rims. */
+    mask-mode: luminance;
+    animation: logo-shine 6s ease-in-out infinite;
+  }
+  @keyframes logo-shine {
+    0%, 62% { background-position: 160% 0; }
+    100% { background-position: -60% 0; }
+  }
+
+  /* Key dates: stops along the road, with a poppy at each stop */
+  .dates { position: relative; margin-top: 1.75rem; }
+  .dates::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 26px;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 16px, var(--color-mist) 16px 18px),
+      var(--color-gold);
+  }
+  .dates > li { position: relative; padding: 0 0 2rem 3.5rem; }
+  .dates > li:last-child { padding-bottom: 0.5rem; }
+  .dates > li::before {
+    content: ""; position: absolute; left: 1px; top: 0.1rem;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: radial-gradient(circle, var(--color-ink) 0 22%, var(--color-poppy) 24%);
+    box-shadow: 0 0 0 3px var(--color-mist);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero::before, .hero::after, .logo::after { animation: none; }
+  }
+}

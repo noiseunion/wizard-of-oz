@@ -51,3 +51,7 @@ announcement that the cast list is posted" or "the show dates are March 12 to
 
 The site is served by GitHub Pages from the `main` branch. Pushing a commit
 publishes it within a minute or two.
+
+The styling uses Tailwind CSS. `css/site.css` is generated from
+`src/site.css` by `npm run build`, and the generated file is committed, so
+GitHub Pages needs no build of its own.

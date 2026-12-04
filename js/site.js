@@ -30,28 +30,57 @@
   function chrome() {
     var header = byId("site-header");
     if (header) {
-      var nav = el("nav", { "aria-label": "Site" });
+      var nav = el("nav", {
+        id: "site-nav", "aria-label": "Site",
+        class: "hidden w-full flex-col md:flex md:w-auto md:flex-row md:flex-wrap md:gap-x-5 md:gap-y-1"
+      });
       PAGES.forEach(function (p) {
-        var a = el("a", { href: p[0], text: p[1] });
+        var a = el("a", {
+          href: p[0], text: p[1],
+          class: "border-t border-white/15 py-3 text-white no-underline hover:text-gold focus-visible:outline-gold " +
+            "aria-[current=page]:text-gold md:border-t-0 md:border-b-[3px] md:border-transparent md:py-1.5 " +
+            "md:hover:border-white md:aria-[current=page]:border-gold"
+        });
         if (p[0] === here) a.setAttribute("aria-current", "page");
         nav.appendChild(a);
       });
-      header.appendChild(el("div", { class: "bar" },
-        el("a", { class: "brand", href: "index.html", text: S.show || "" }), nav));
+      // The menu button only shows on small screens; wider screens show the links.
+      var toggle = el("button", {
+        type: "button", "aria-controls": "site-nav", "aria-expanded": "false", "aria-label": "Menu",
+        class: "group -mr-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[3px] " +
+          "text-white focus-visible:outline-gold md:hidden"
+      });
+      toggle.innerHTML =
+        '<svg class="group-aria-expanded:hidden" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">' +
+        '<path d="M3 6.5h20M3 13h20M3 19.5h20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>' +
+        '<svg class="hidden group-aria-expanded:block" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">' +
+        '<path d="M5 5l16 16M21 5L5 21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+        nav.classList.toggle("hidden", !open);
+        nav.classList.toggle("flex", open);
+      });
+      header.appendChild(el("div", { class: "flex flex-wrap items-center gap-x-8 gap-y-2 px-gutter py-3.5 md:items-baseline" },
+        el("a", {
+          class: "mr-auto font-display text-[1.375rem] text-gold no-underline hover:text-white focus-visible:outline-gold md:mr-0",
+          href: "index.html", text: S.show || ""
+        }), toggle, nav));
       header.appendChild(el("div", { class: "gingham", "aria-hidden": "true" }));
     }
     var footer = byId("site-footer");
     if (footer) {
-      var line = el("p", {});
+      var line = el("p", { class: "mt-1 max-w-none" });
       line.appendChild(S.companyUrl
-        ? el("a", { href: S.companyUrl, text: S.company || "" })
+        ? el("a", { href: S.companyUrl, text: S.company || "", class: "text-gold hover:text-white focus-visible:outline-gold" })
         : document.createTextNode(S.company || ""));
       line.appendChild(document.createTextNode(" presents " + (S.show || "")));
       footer.appendChild(line);
       var c = S.contact || {};
       if (c.email) {
-        var p = el("p", { text: "Questions? Contact " + (c.name ? c.name + " at " : "") });
-        p.appendChild(el("a", { href: "mailto:" + c.email, text: c.email }));
+        var p = el("p", { class: "mt-1 max-w-none", text: "Questions? Contact " + (c.name ? c.name + " at " : "") });
+        p.appendChild(el("a", { href: "mailto:" + c.email, text: c.email, class: "text-gold hover:text-white focus-visible:outline-gold" }));
         footer.appendChild(p);
       }
     }
@@ -145,9 +174,9 @@
           var note = plain(ev.description);
           list.appendChild(el("li", {},
             el("h3", { text: ev.summary || "Untitled" }),
-            el("p", { class: "when", text: when(ev) }),
-            ev.location ? el("p", { class: "note", text: ev.location }) : null,
-            note ? el("p", { class: "note", text: note }) : null));
+            el("p", { class: "mt-0.5 text-[1.1875rem]", text: when(ev) }),
+            ev.location ? el("p", { class: "mt-0.5 text-moss", text: ev.location }) : null,
+            note ? el("p", { class: "mt-0.5 whitespace-pre-line text-moss", text: note }) : null));
         });
         section.hidden = false;
       })
@@ -177,10 +206,10 @@
       // New rows are added at the bottom of the sheet, so show the last first.
       var items = rows.slice(1).filter(function (r) { return r[iText]; }).reverse();
       if (!items.length) return; // nothing to announce: the section stays hidden
-      var ul = el("ul", { class: "notices" });
+      var ul = el("ul", { class: "mt-5 max-w-measure" });
       items.forEach(function (r) {
-        ul.appendChild(el("li", {},
-          iDate >= 0 && r[iDate] ? el("span", { class: "notice-date", text: r[iDate] }) : null,
+        ul.appendChild(el("li", { class: "mt-2 bg-white px-[1.1rem] py-3.5" },
+          iDate >= 0 && r[iDate] ? el("span", { class: "mr-3 font-semibold", text: r[iDate] }) : null,
           el("span", { text: r[iText] })));
       });
       box.appendChild(el("h2", { text: "Announcements" }));
@@ -189,7 +218,9 @@
     }).catch(function (e) { if (window.console) console.warn("Announcements could not be loaded", e); });
   }
 
-  function note(text) { return el("p", { class: "empty", text: text }); }
+  function note(text) {
+    return el("p", { class: "mt-6 max-w-measure border-l-[6px] border-gold bg-white px-5 py-4", text: text });
+  }
 
   // ---- Cast list, read from a Google Sheet ----
   function parseCsv(text) {
@@ -225,10 +256,10 @@
     if (!groups.length) { box.appendChild(note("The cast list hasn't been posted yet.")); return; }
     groups.forEach(function (g) {
       if (g.name) box.appendChild(el("h2", { text: g.name }));
-      var dl = el("dl", { class: "cast" });
+      var dl = el("dl", { class: "mt-4 max-w-[44rem]" });
       g.rows.forEach(function (r) {
-        dl.appendChild(el("div", {},
-          el("dt", { text: r[iRole] || "" }),
+        dl.appendChild(el("div", { class: "grid grid-cols-[minmax(8rem,2fr)_3fr] gap-4 border-b border-rule py-2.5" },
+          el("dt", { class: "font-semibold", text: r[iRole] || "" }),
           el("dd", { text: r[iName] || "" })));
       });
       box.appendChild(dl);
@@ -265,8 +296,10 @@
       return;
     }
     var mode = window.matchMedia("(max-width: 700px)").matches ? "AGENDA" : "MONTH";
-    var frame = el("iframe", { title: "Rehearsal and show calendar", loading: "lazy" });
-    var buttons = el("div", { class: "toggle", role: "group", "aria-label": "Calendar view" });
+    var frame = el("iframe", {
+      title: "Rehearsal and show calendar", loading: "lazy", class: "mt-4 block h-[42rem] w-full border-0 bg-white"
+    });
+    var buttons = el("div", { class: "mt-6 inline-flex", role: "group", "aria-label": "Calendar view" });
     function show(m) {
       mode = m;
       frame.src = "https://calendar.google.com/calendar/embed?src=" + encodeURIComponent(S.calendarId) +
@@ -277,7 +310,11 @@
       });
     }
     [["MONTH", "Month"], ["AGENDA", "List"]].forEach(function (o) {
-      var b = el("button", { type: "button", value: o[0], text: o[1] });
+      var b = el("button", {
+        type: "button", value: o[0], text: o[1],
+        class: "cursor-pointer border-2 border-emerald bg-white px-[1.1rem] py-1.5 font-semibold text-ink " +
+          "not-first:border-l-0 aria-pressed:bg-emerald aria-pressed:text-white"
+      });
       b.addEventListener("click", function () { show(o[0]); });
       buttons.appendChild(b);
     });
@@ -296,10 +333,10 @@
       if (m.folderId) {
         var id = encodeURIComponent(m.folderId);
         section.appendChild(el("iframe", {
-          title: m.title, loading: "lazy", class: "folder",
+          title: m.title, loading: "lazy", class: "mt-4 block h-[22rem] w-full border-0 bg-white",
           src: "https://drive.google.com/embeddedfolderview?id=" + id + "#list"
         }));
-        section.appendChild(el("p", { class: "hint", text: "If the box above is empty, nothing has been posted here yet." }));
+        section.appendChild(el("p", { class: "text-[0.9375rem] text-moss", text: "If the box above is empty, nothing has been posted here yet." }));
         section.appendChild(el("p", {}, el("a", {
           href: "https://drive.google.com/drive/folders/" + id,
           text: "Open " + m.title.toLowerCase() + " in Google Drive"

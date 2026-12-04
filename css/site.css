@@ -87,13 +87,15 @@ main { padding: 3rem var(--gutter) 5rem; }
    its own and following the pointer. */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  /* A soft pastel rainbow streak with clear gaps, so the emerald shows
+     through between passes. */
   background: repeating-linear-gradient(115deg,
-    #ff4d5e 0%, #ff9f1c 7%, #ffe14d 14%, #3ddc84 21%, #2ec4f1 28%, #7b6cff 35%, #f25fd0 42%, #ff4d5e 50%);
-  background-size: 200% 200%;
+    transparent 0%, transparent 14%,
+    #ff7fa3 20%, #ffb45e 24%, #ffe866 28%, #6fe8a0 32%, #6fc8ff 36%, #a58bff 40%, #ff8fe0 44%,
+    transparent 50%, transparent 60%);
+  background-size: 220% 220%;
   background-position: var(--hx, 0%) var(--hy, 0%);
-  /* "color" takes the rainbow's hue but keeps the emerald's darkness, so the
-     white text stays readable over every band. */
-  mix-blend-mode: color; opacity: 0.8;
+  mix-blend-mode: screen; opacity: 0.34;
   animation: holo 16s ease-in-out infinite alternate;
 }
 .hero.holo-live::after { animation: none; }

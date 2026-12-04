@@ -324,27 +324,80 @@
   }
 
   // ---- Rehearsal materials, Google Drive folders ----
+  function fileKind(mime) {
+    if (mime === "application/vnd.google-apps.folder") return "Folder";
+    if (mime === "application/vnd.google-apps.document") return "Google Doc";
+    if (mime === "application/vnd.google-apps.spreadsheet") return "Google Sheet";
+    if (mime === "application/vnd.google-apps.presentation") return "Google Slides";
+    if (mime === "application/pdf") return "PDF";
+    if (/^audio\//.test(mime)) return "Audio";
+    if (/^video\//.test(mime)) return "Video";
+    if (/^image\//.test(mime)) return "Image";
+    return "File";
+  }
+
+  // With a Google key the site lists the files itself, so an empty folder can
+  // say so. Without one, or if the listing fails, it falls back to Google's
+  // own folder frame.
+  function listFolder(folderId) {
+    var url = "https://www.googleapis.com/drive/v3/files?orderBy=name&pageSize=200" +
+      "&q=" + encodeURIComponent("'" + folderId + "' in parents and trashed = false") +
+      "&fields=" + encodeURIComponent("files(id,name,mimeType,webViewLink)") +
+      "&key=" + encodeURIComponent(S.googleApiKey);
+    return fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { return data.files || []; });
+  }
+
+  function folderFrame(m) {
+    var wrap = el("div", {});
+    wrap.appendChild(el("iframe", {
+      title: m.title, loading: "lazy", class: "mt-4 block h-[22rem] w-full border-0 bg-white",
+      src: "https://drive.google.com/embeddedfolderview?id=" + encodeURIComponent(m.folderId) + "#list"
+    }));
+    wrap.appendChild(el("p", { class: "text-[0.9375rem] text-moss", text: "If the box above is empty, nothing has been posted here yet." }));
+    return wrap;
+  }
+
+  function fileList(files) {
+    var ul = el("ul", { class: "mt-4 max-w-[44rem] bg-white" });
+    files.forEach(function (f) {
+      ul.appendChild(el("li", { class: "border-b border-rule last:border-b-0" },
+        el("a", {
+          href: f.webViewLink, target: "_blank", rel: "noopener",
+          class: "flex items-baseline justify-between gap-4 px-4 py-3 text-ink no-underline hover:bg-mist hover:text-ink"
+        },
+          el("span", { class: "font-semibold text-emerald underline underline-offset-[0.15em]", text: f.name }),
+          el("span", { class: "shrink-0 text-[0.9375rem] text-moss", text: fileKind(f.mimeType) }))));
+    });
+    return ul;
+  }
+
   function materials() {
     var box = byId("materials");
     if (!box) return;
     (S.materials || []).forEach(function (m) {
       var section = el("section", {}, el("h2", { text: m.title }),
         m.blurb ? el("p", { text: m.blurb }) : null);
-      if (m.folderId) {
-        var id = encodeURIComponent(m.folderId);
-        section.appendChild(el("iframe", {
-          title: m.title, loading: "lazy", class: "mt-4 block h-[22rem] w-full border-0 bg-white",
-          src: "https://drive.google.com/embeddedfolderview?id=" + id + "#list"
-        }));
-        section.appendChild(el("p", { class: "text-[0.9375rem] text-moss", text: "If the box above is empty, nothing has been posted here yet." }));
-        section.appendChild(el("p", {}, el("a", {
-          href: "https://drive.google.com/drive/folders/" + id,
-          text: "Open " + m.title.toLowerCase() + " in Google Drive"
-        })));
-      } else {
-        section.appendChild(note("Nothing posted here yet."));
-      }
       box.appendChild(section);
+      if (!m.folderId) { section.appendChild(note("Nothing posted here yet.")); return; }
+      var driveLink = el("p", {}, el("a", {
+        href: "https://drive.google.com/drive/folders/" + encodeURIComponent(m.folderId),
+        text: "Open " + m.title.toLowerCase() + " in Google Drive"
+      }));
+      if (!S.googleApiKey) { section.appendChild(folderFrame(m)); section.appendChild(driveLink); return; }
+      var loading = el("p", { class: "text-moss", text: "Loading." });
+      section.appendChild(loading);
+      listFolder(m.folderId).then(function (files) {
+        loading.remove();
+        if (!files.length) { section.appendChild(note("Nothing posted here yet.")); return; }
+        section.appendChild(fileList(files));
+        section.appendChild(driveLink);
+      }).catch(function () {
+        loading.remove();
+        section.appendChild(folderFrame(m));
+        section.appendChild(driveLink);
+      });
     });
   }
 

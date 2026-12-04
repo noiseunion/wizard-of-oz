@@ -34,7 +34,7 @@ window.SITE = {
 
   // A Google API key limited to this site's address and to the Calendar and
   // Drive APIs. It only reads what is already public.
-  googleApiKey: "",
+  googleApiKey: "AIzaSyA97bXCIqhQwTrNktAXf8wgUWPqRnvBYHw",
 
   // Rehearsal materials: one Drive folder per section. The ID is the last
   // part of the folder's address (drive.google.com/drive/folders/THIS_PART).

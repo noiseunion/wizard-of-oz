@@ -156,7 +156,19 @@
   function keyDates() {
     var section = byId("key-dates-section"), list = byId("key-dates");
     var colorId = COLORS[String(S.keyDateColor || "").toLowerCase()];
-    if (!section || !list || !S.googleApiKey || !S.calendarId || !colorId) return;
+    var tag = String(S.keyDateTag || "").toLowerCase();
+    if (!section || !list || !S.googleApiKey || !S.calendarId || (!colorId && !tag)) return;
+    // An event is a key date if it has the chosen colour, or if the tag
+    // appears in its title or description.
+    function isKey(ev) {
+      if (colorId && ev.colorId === colorId) return true;
+      return !!tag && ((ev.summary || "") + " " + plain(ev.description)).toLowerCase().indexOf(tag) >= 0;
+    }
+    function untag(text) {
+      if (!tag) return text;
+      var i = text.toLowerCase().indexOf(tag);
+      return i < 0 ? text : (text.slice(0, i) + text.slice(i + tag.length)).replace(/[ \t]{2,}/g, " ").trim();
+    }
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var url = "https://www.googleapis.com/calendar/v3/calendars/" + encodeURIComponent(S.calendarId) +
       "/events?singleEvents=true&orderBy=startTime&maxResults=250" +
@@ -167,13 +179,13 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         var events = (data.items || []).filter(function (ev) {
-          return ev.colorId === colorId && ev.start && ev.end;
+          return ev.start && ev.end && isKey(ev);
         });
         if (!events.length) return; // nothing labelled: the section stays hidden
         events.forEach(function (ev) {
-          var note = plain(ev.description);
+          var note = untag(plain(ev.description));
           list.appendChild(el("li", {},
-            el("h3", { text: ev.summary || "Untitled" }),
+            el("h3", { text: untag(ev.summary || "") || "Untitled" }),
             el("p", { class: "mt-0.5 text-[1.1875rem]", text: when(ev) }),
             ev.location ? el("p", { class: "mt-0.5 text-moss", text: ev.location }) : null,
             note ? el("p", { class: "mt-0.5 whitespace-pre-line text-moss", text: note }) : null));

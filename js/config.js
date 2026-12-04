@@ -32,6 +32,10 @@ window.SITE = {
   // Graphite. Needs googleApiKey below.
   keyDateColor: "",
 
+  // An event is also a key date if this tag appears anywhere in its title or
+  // description. The tag itself is not shown on the site.
+  keyDateTag: "#keydate",
+
   // A Google API key limited to this site's address and to the Calendar and
   // Drive APIs. It only reads what is already public.
   googleApiKey: "AIzaSyA97bXCIqhQwTrNktAXf8wgUWPqRnvBYHw",

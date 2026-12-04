@@ -215,6 +215,7 @@
           title: m.title, loading: "lazy", class: "folder",
           src: "https://drive.google.com/embeddedfolderview?id=" + id + "#list"
         }));
+        section.appendChild(el("p", { class: "hint", text: "If the box above is empty, nothing has been posted here yet." }));
         section.appendChild(el("p", {}, el("a", {
           href: "https://drive.google.com/drive/folders/" + id,
           text: "Open " + m.title.toLowerCase() + " in Google Drive"

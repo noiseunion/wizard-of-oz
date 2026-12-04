@@ -140,6 +140,7 @@ main { padding: 3rem var(--gutter) 5rem; }
 iframe { display: block; width: 100%; border: 0; background: var(--white); margin-top: 1rem; }
 #calendar iframe { height: 42rem; }
 iframe.folder { height: 22rem; }
+.hint { font-size: 0.9375rem; color: #3d564d; }
 .toggle { display: inline-flex; margin-top: 1.5rem; }
 .toggle button {
   font: inherit; font-weight: 600; padding: 0.45rem 1.1rem; cursor: pointer;

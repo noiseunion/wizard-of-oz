@@ -20,7 +20,15 @@
   <div id="materials"></div>
 </main>
 <footer id="site-footer"></footer>
-<script src="js/config.js"></script>
-<script src="js/site.js"></script>
+<script>
+// Load settings and scripts fresh on every visit, so a published change
+// shows up straight away instead of after the browser's cache expires.
+["js/config.js", "js/site.js"].forEach(function (src) {
+  var s = document.createElement("script");
+  s.src = src + "?" + Date.now();
+  s.async = false;
+  document.body.appendChild(s);
+});
+</script>
 </body>
 </html>

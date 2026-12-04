@@ -116,6 +116,16 @@ main { padding: 3rem var(--gutter) 5rem; }
   #road { opacity: 0.22; right: -6rem; width: 30rem; }
 }
 
+/* ---- Home layout: key dates sit to the right on wide screens ---- */
+.home-main > :first-child { margin-top: 0; }
+@media (min-width: 900px) {
+  .home {
+    display: grid; grid-template-columns: minmax(0, 40rem) minmax(18rem, 26rem);
+    column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start;
+  }
+  .home #key-dates-section h2 { margin-top: 0; }
+}
+
 /* ---- Key dates: stops along the road ---- */
 .dates { list-style: none; margin: 1.75rem 0 0; padding: 0; position: relative; }
 .dates::before {

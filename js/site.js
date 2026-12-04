@@ -1,0 +1,230 @@
+(function () {
+  "use strict";
+  var S = window.SITE || {};
+  var PAGES = [
+    ["index.html", "Home"],
+    ["cast.html", "Cast list"],
+    ["schedule.html", "Schedule"],
+    ["materials.html", "Rehearsal materials"],
+    ["about.html", "About the show"]
+  ];
+  var here = location.pathname.split("/").pop() || "index.html";
+
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      if (arguments[i]) node.appendChild(arguments[i]);
+    }
+    return node;
+  }
+  function byId(id) { return document.getElementById(id); }
+  function fill(selector, text) {
+    document.querySelectorAll(selector).forEach(function (n) { n.textContent = text; });
+  }
+
+  // ---- Header and footer, shared by every page ----
+  function chrome() {
+    var header = byId("site-header");
+    if (header) {
+      var nav = el("nav", { "aria-label": "Site" });
+      PAGES.forEach(function (p) {
+        var a = el("a", { href: p[0], text: p[1] });
+        if (p[0] === here) a.setAttribute("aria-current", "page");
+        nav.appendChild(a);
+      });
+      header.appendChild(el("div", { class: "bar" },
+        el("a", { class: "brand", href: "index.html", text: S.show || "" }), nav));
+      header.appendChild(el("div", { class: "gingham", "aria-hidden": "true" }));
+    }
+    var footer = byId("site-footer");
+    if (footer) {
+      footer.appendChild(el("p", { text: (S.company || "") + " presents " + (S.show || "") }));
+      var c = S.contact || {};
+      if (c.email) {
+        var p = el("p", { text: "Questions? Contact " + (c.name ? c.name + " at " : "") });
+        p.appendChild(el("a", { href: "mailto:" + c.email, text: c.email }));
+        footer.appendChild(p);
+      }
+    }
+    fill("[data-company]", S.company || "");
+    fill("[data-season]", S.season || "");
+    fill("[data-venue]", S.venue || "");
+  }
+
+  // ---- Home: the spiral start of the road ----
+  function road() {
+    var svg = byId("road");
+    if (!svg) return;
+    var cx = 200, cy = 200, a = 14, b = 48 / (2 * Math.PI), turns = 3;
+    var d = "";
+    for (var t = 0; t <= turns * 2 * Math.PI + 0.001; t += 0.08) {
+      var r = a + b * t;
+      d += (d ? "L" : "M") + (cx + r * Math.cos(t)).toFixed(1) + " " + (cy + r * Math.sin(t)).toFixed(1);
+    }
+    var endX = cx + a + b * turns * 2 * Math.PI;
+    d += "L" + endX.toFixed(1) + " " + cy + "L" + endX.toFixed(1) + " 900";
+    ["road-base", "road-joints"].forEach(function (cls) {
+      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      p.setAttribute("class", cls);
+      svg.appendChild(p);
+    });
+  }
+
+  // ---- Home: key dates and announcements ----
+  function home() {
+    var list = byId("key-dates");
+    if (list) {
+      (S.keyDates || []).forEach(function (k) {
+        list.appendChild(el("li", {},
+          el("h3", { text: k.label }),
+          el("p", { class: "when", text: k.when }),
+          k.note ? el("p", { class: "note", text: k.note }) : null));
+      });
+    }
+    var box = byId("announcements");
+    if (box && (S.announcements || []).length) {
+      var ul = el("ul", { class: "notices" });
+      S.announcements.forEach(function (n) {
+        ul.appendChild(el("li", {},
+          n.date ? el("span", { class: "notice-date", text: n.date }) : null,
+          el("span", { text: n.text })));
+      });
+      box.appendChild(el("h2", { text: "Announcements" }));
+      box.appendChild(ul);
+      box.hidden = false;
+    }
+  }
+
+  function note(text) { return el("p", { class: "empty", text: text }); }
+
+  // ---- Cast list, read from a Google Sheet ----
+  function parseCsv(text) {
+    var rows = [], row = [], cell = "", quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else cell += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (ch !== "\r") cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows.map(function (r) { return r.map(function (c) { return c.trim(); }); })
+      .filter(function (r) { return r.some(Boolean); });
+  }
+
+  function renderCast(box, rows) {
+    var head = rows[0].map(function (h) { return h.toLowerCase(); });
+    var iRole = head.indexOf("role"), iName = head.indexOf("name"), iGroup = head.indexOf("group");
+    var body = rows.slice(1);
+    if (iRole < 0 || iName < 0) { iRole = 0; iName = 1; iGroup = -1; body = rows; }
+    var groups = [], index = {};
+    body.forEach(function (r) {
+      if (!r[iRole] && !r[iName]) return;
+      var g = iGroup >= 0 ? (r[iGroup] || "") : "";
+      if (!(g in index)) { index[g] = groups.length; groups.push({ name: g, rows: [] }); }
+      groups[index[g]].rows.push(r);
+    });
+    if (!groups.length) { box.appendChild(note("The cast list hasn't been posted yet.")); return; }
+    groups.forEach(function (g) {
+      if (g.name) box.appendChild(el("h2", { text: g.name }));
+      var dl = el("dl", { class: "cast" });
+      g.rows.forEach(function (r) {
+        dl.appendChild(el("div", {},
+          el("dt", { text: r[iRole] || "" }),
+          el("dd", { text: r[iName] || "" })));
+      });
+      box.appendChild(dl);
+    });
+  }
+
+  function cast() {
+    var box = byId("cast");
+    if (!box) return;
+    if (!S.castSheetId) {
+      box.appendChild(note("The cast list hasn't been posted yet. Check back after auditions."));
+      return;
+    }
+    var url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(S.castSheetId) +
+      "/gviz/tq?tqx=out:csv" + (S.castSheetTab ? "&sheet=" + encodeURIComponent(S.castSheetTab) : "");
+    var loading = note("Loading the cast list.");
+    box.appendChild(loading);
+    fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (text) {
+        if (/^\s*</.test(text)) throw new Error("not shared");
+        loading.remove();
+        var rows = parseCsv(text);
+        if (rows.length) renderCast(box, rows);
+        else box.appendChild(note("The cast list hasn't been posted yet."));
+      })
+      .catch(function () {
+        loading.textContent = "The cast list couldn't be loaded. Try again in a minute. " +
+          "Directors: check that the sheet is shared so anyone with the link can view.";
+      });
+  }
+
+  // ---- Schedule, a Google Calendar ----
+  function schedule() {
+    var box = byId("calendar");
+    if (!box) return;
+    if (!S.calendarId) {
+      box.appendChild(note("The schedule hasn't been posted yet."));
+      return;
+    }
+    var mode = window.matchMedia("(max-width: 700px)").matches ? "AGENDA" : "MONTH";
+    var frame = el("iframe", { title: "Rehearsal and show calendar", loading: "lazy" });
+    var buttons = el("div", { class: "toggle", role: "group", "aria-label": "Calendar view" });
+    function show(m) {
+      mode = m;
+      frame.src = "https://calendar.google.com/calendar/embed?src=" + encodeURIComponent(S.calendarId) +
+        "&ctz=" + encodeURIComponent(S.timezone || "America/Chicago") +
+        "&mode=" + m + "&showTitle=0&showPrint=0&showTabs=0&showCalendars=0";
+      buttons.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.value === m));
+      });
+    }
+    [["MONTH", "Month"], ["AGENDA", "List"]].forEach(function (o) {
+      var b = el("button", { type: "button", value: o[0], text: o[1] });
+      b.addEventListener("click", function () { show(o[0]); });
+      buttons.appendChild(b);
+    });
+    box.appendChild(buttons);
+    box.appendChild(frame);
+    show(mode);
+  }
+
+  // ---- Rehearsal materials, Google Drive folders ----
+  function materials() {
+    var box = byId("materials");
+    if (!box) return;
+    (S.materials || []).forEach(function (m) {
+      var section = el("section", {}, el("h2", { text: m.title }),
+        m.blurb ? el("p", { text: m.blurb }) : null);
+      if (m.folderId) {
+        var id = encodeURIComponent(m.folderId);
+        section.appendChild(el("iframe", {
+          title: m.title, loading: "lazy", class: "folder",
+          src: "https://drive.google.com/embeddedfolderview?id=" + id + "#list"
+        }));
+        section.appendChild(el("p", {}, el("a", {
+          href: "https://drive.google.com/drive/folders/" + id,
+          text: "Open " + m.title.toLowerCase() + " in Google Drive"
+        })));
+      } else {
+        section.appendChild(note("Nothing posted here yet."));
+      }
+      box.appendChild(section);
+    });
+  }
+
+  chrome(); road(); home(); cast(); schedule(); materials();
+})();

@@ -1,0 +1,42 @@
+// Everything that changes from production to production lives here.
+// Leave an ID as "" and that part of the site shows a "not posted yet" note.
+window.SITE = {
+  company: "Your Theater Company",
+  show: "The Wizard of Oz",
+  season: "Dates to be announced",
+  venue: "Venue to be announced",
+
+  // Shown on the home page, in order, as stops along the road.
+  keyDates: [
+    { label: "Auditions", when: "To be announced", note: "Everyone who wants a part needs to audition." },
+    { label: "First rehearsal", when: "To be announced", note: "" },
+    { label: "Tech week", when: "To be announced", note: "Required for all cast and crew." },
+    { label: "Performances", when: "To be announced", note: "All performances are required." }
+  ],
+
+  // Short notices on the home page. Newest first. Example:
+  // { date: "Jan 12", text: "Cast list is posted." }
+  announcements: [],
+
+  // Cast list: the long ID from the Google Sheet's address
+  // (docs.google.com/spreadsheets/d/THIS_PART/edit).
+  // The sheet needs a header row with Role and Name, and optionally Group.
+  castSheetId: "",
+  castSheetTab: "", // tab name; leave "" to use the first tab
+
+  // Schedule: the calendar ID from Google Calendar settings,
+  // under "Integrate calendar". It usually looks like an email address.
+  calendarId: "",
+  timezone: "America/Chicago",
+
+  // Rehearsal materials: one Drive folder per section. The ID is the last
+  // part of the folder's address (drive.google.com/drive/folders/THIS_PART).
+  materials: [
+    { title: "Vocal practice tracks", blurb: "Practice tracks for each vocal line.", folderId: "" },
+    { title: "Dance videos", blurb: "Choreography videos to practice with at home.", folderId: "" },
+    { title: "Show materials", blurb: "Forms, handouts and anything else the directors share.", folderId: "" }
+  ],
+
+  // Shown in the footer. Leave email "" to hide the line.
+  contact: { name: "", email: "" }
+};

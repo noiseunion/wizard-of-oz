@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Wizard of Oz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5d46'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0be2e' stroke-width='5' stroke-dasharray='5 1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Limelight&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<div class="hero">
+  <svg id="road" viewBox="0 0 400 400" aria-hidden="true"></svg>
+  <div class="hero-text">
+    <p class="presents"><span data-company></span> presents</p>
+    <h1>The Wizard of Oz</h1>
+    <p class="facts"><span data-season></span><span data-venue></span></p>
+    <div class="actions">
+      <a class="button" href="cast.html">See the cast list</a>
+      <a class="button quiet" href="schedule.html">See the schedule</a>
+    </div>
+  </div>
+</div>
+<main>
+  <p class="lede">Welcome, cast, crew and families. This site is where the directors post the cast list, the rehearsal schedule and everything you need to practice at home.</p>
+  <p>Before you audition, look over the key dates below and the full schedule, and make sure you can commit to them.</p>
+  <section id="announcements" hidden></section>
+  <h2>Key dates</h2>
+  <ol class="dates" id="key-dates"></ol>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -72,6 +72,18 @@ main { padding: 3rem var(--gutter) 5rem; }
   padding: clamp(3rem, 9vw, 6.5rem) var(--gutter);
   min-height: min(34rem, 80vh);
 }
+/* Slow emerald shimmer behind the hero. Brightest tone stays dark enough
+   for white text to read on top of it. */
+.hero::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 200%;
+  background: linear-gradient(115deg,
+    #084a38 0%, #0b5d46 14%, #11805a 24%, #0e6e4f 27%, #11805a 30%, #0b5d46 40%,
+    #084a38 52%, #0b5d46 64%, #11805a 76%, #0e6e4f 79%, #11805a 82%, #0b5d46 92%, #084a38 100%);
+  animation: shimmer 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes shimmer { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 .hero-text { position: relative; max-width: 34rem; }
 .hero h1 {
   color: var(--gold);
@@ -99,7 +111,7 @@ main { padding: 3rem var(--gutter) 5rem; }
   transform: translateY(-50%);
 }
 .road-base { fill: none; stroke: var(--gold); stroke-width: 30; }
-.road-joints { fill: none; stroke: var(--emerald); stroke-width: 30; stroke-dasharray: 2 17; }
+.road-joints { fill: none; stroke: var(--deep); stroke-width: 30; stroke-dasharray: 2 17; }
 @media (max-width: 860px) {
   #road { opacity: 0.22; right: -6rem; width: 30rem; }
 }

@@ -2,6 +2,7 @@
 // Leave an ID as "" and that part of the site shows a "not posted yet" note.
 window.SITE = {
   company: "The Historic Holmes Theatre",
+  companyUrl: "https://www.dlccc.org/holmes-theatre/", // the footer links the company name here
   show: "The Wizard of Oz",
   season: "Dates to be announced",
   venue: "Venue to be announced",

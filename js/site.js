@@ -42,7 +42,12 @@
     }
     var footer = byId("site-footer");
     if (footer) {
-      footer.appendChild(el("p", { text: (S.company || "") + " presents " + (S.show || "") }));
+      var line = el("p", {});
+      line.appendChild(S.companyUrl
+        ? el("a", { href: S.companyUrl, text: S.company || "" })
+        : document.createTextNode(S.company || ""));
+      line.appendChild(document.createTextNode(" presents " + (S.show || "")));
+      footer.appendChild(line);
       var c = S.contact || {};
       if (c.email) {
         var p = el("p", { text: "Questions? Contact " + (c.name ? c.name + " at " : "") });

@@ -71,18 +71,29 @@
     }
     var footer = byId("site-footer");
     if (footer) {
-      var line = el("p", { class: "mt-1 max-w-none" });
+      // The Emerald City skyline stands on top of the footer bar. The bar is
+      // pulled up a little so it covers the uneven bottom edge of the art.
+      // The negative margin is a share of the picture's own width, so the bar
+      // covers the same slice of it at every screen size.
+      footer.appendChild(el("div", { class: "mx-auto max-w-[64rem]" }, el("img", {
+        src: "emerald-city-cel-shaded-responsive.svg", alt: "", "aria-hidden": "true",
+        width: "1400", height: "467", loading: "lazy",
+        class: "-mb-[4.5%] block h-auto w-full"
+      })));
+      var bar = el("div", { class: "relative bg-deep px-gutter py-8" });
+      var line = el("p", { class: "mt-0 max-w-none" });
       line.appendChild(S.companyUrl
         ? el("a", { href: S.companyUrl, text: S.company || "", class: "text-gold hover:text-white focus-visible:outline-gold" })
         : document.createTextNode(S.company || ""));
       line.appendChild(document.createTextNode(" presents " + (S.show || "")));
-      footer.appendChild(line);
+      bar.appendChild(line);
       var c = S.contact || {};
       if (c.email) {
         var p = el("p", { class: "mt-1 max-w-none", text: "Questions? Contact " + (c.name ? c.name + " at " : "") });
         p.appendChild(el("a", { href: "mailto:" + c.email, text: c.email, class: "text-gold hover:text-white focus-visible:outline-gold" }));
-        footer.appendChild(p);
+        bar.appendChild(p);
       }
+      footer.appendChild(bar);
     }
     fill("[data-company]", S.company || "");
     fill("[data-season]", S.season || "");

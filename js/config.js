@@ -2,17 +2,18 @@
 // Leave an ID as "" and that part of the site shows a "not posted yet" note.
 window.SITE = {
   company: "The Historic Holmes Theatre",
-  companyUrl: "https://www.dlccc.org/holmes-theatre/", // the footer links the company name here
+  companyUrl: "https://www.dlccc.org/holmes-theatre/", // the footer logo links here
+  companyLogo: "historic-holmes-theatre-white.svg", // white logo shown in the footer; "" shows the name as text
   show: "The Wizard of Oz",
   season: "March 4–7, 2027",
   venue: "The Historic Holmes Theatre",
 
 
-  // Announcements on the home page: a Google Sheet with a header row of
-  // Date and Announcement. The newest row (the bottom one) shows first, and
-  // the section is hidden when the sheet has no rows.
-  announcementsSheetId: "1W1UgeVd4KppNczzc2YhtfxmKNzdyHK5aNgpsAvWPSkc",
-  announcementsSheetTab: "", // tab name; leave "" to use the first tab
+  // Announcements on the home page: a Drive folder of Google Docs. Each
+  // document is one announcement; its name is the headline. Newest first.
+  // The section is hidden when the folder has no documents.
+  // Needs googleApiKey below.
+  announcementsFolderId: "1LVPbApNx1Mw__vRfbV23AQbc234EbcuS",
 
   // Cast list: the long ID from the Google Sheet's address
   // (docs.google.com/spreadsheets/d/THIS_PART/edit).

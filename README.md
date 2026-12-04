@@ -11,7 +11,7 @@ materials and a summary of the show.
 | Schedule | Directors | Add events to the Google Calendar |
 | Rehearsal materials | Directors | Add files to the Drive folders |
 | Key dates on the home page | Directors | Give a calendar event the key-date colour label |
-| Announcements on the home page | Directors | Add a row to the Announcements sheet |
+| Announcements on the home page | Directors | Add a Google Doc to the Announcements folder |
 | Welcome text, look | Site owner | Ask Claude |
 
 ## Connecting the Google pieces

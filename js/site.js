@@ -72,12 +72,25 @@
     var footer = byId("site-footer");
     if (footer) {
       var bar = el("div", { class: "bg-deep px-gutter py-8" });
-      var line = el("p", { class: "mt-0 max-w-none" });
-      line.appendChild(S.companyUrl
-        ? el("a", { href: S.companyUrl, text: S.company || "", class: "text-gold hover:text-white focus-visible:outline-gold" })
-        : document.createTextNode(S.company || ""));
-      line.appendChild(document.createTextNode(" presents " + (S.show || "")));
-      bar.appendChild(line);
+      // The company's logo, linked to its site, with the show named beneath.
+      // Without a logo the company's name is shown as text instead.
+      if (S.companyLogo) {
+        var logo = el("img", {
+          src: S.companyLogo, alt: S.company || "", width: "399", height: "112",
+          class: "-ml-[0.95rem] block h-auto w-[12.5rem]"
+        });
+        bar.appendChild(S.companyUrl
+          ? el("a", { href: S.companyUrl, class: "inline-block focus-visible:outline-gold" }, logo)
+          : logo);
+        bar.appendChild(el("p", { class: "mt-3 max-w-none", text: "presents " + (S.show || "") }));
+      } else {
+        var line = el("p", { class: "mt-0 max-w-none" });
+        line.appendChild(S.companyUrl
+          ? el("a", { href: S.companyUrl, text: S.company || "", class: "text-gold hover:text-white focus-visible:outline-gold" })
+          : document.createTextNode(S.company || ""));
+        line.appendChild(document.createTextNode(" presents " + (S.show || "")));
+        bar.appendChild(line);
+      }
       var c = S.contact || {};
       if (c.email) {
         var p = el("p", { class: "mt-1 max-w-none", text: "Questions? Contact " + (c.name ? c.name + " at " : "") });
@@ -209,27 +222,93 @@
       });
   }
 
+  // Each Google Doc in the Announcements folder is one announcement: the
+  // document's name is the headline and its contents are the body.
   function announcements() {
     var box = byId("announcements");
-    if (!box || !S.announcementsSheetId) return;
-    sheetCsv(S.announcementsSheetId, S.announcementsSheetTab).then(function (rows) {
-      if (!rows.length) return;
-      var head = rows[0].map(function (h) { return h.toLowerCase(); });
-      var iDate = head.indexOf("date"), iText = head.indexOf("announcement");
-      if (iText < 0) return;
-      // New rows are added at the bottom of the sheet, so show the last first.
-      var items = rows.slice(1).filter(function (r) { return r[iText]; }).reverse();
-      if (!items.length) return; // nothing to announce: the section stays hidden
-      var ul = el("ul", { class: "mt-5 max-w-measure" });
-      items.forEach(function (r) {
-        ul.appendChild(el("li", { class: "mt-2 bg-white px-[1.1rem] py-3.5" },
-          iDate >= 0 && r[iDate] ? el("span", { class: "mr-3 font-semibold", text: r[iDate] }) : null,
-          el("span", { text: r[iText] })));
+    if (!box || !S.announcementsFolderId || !S.googleApiKey) return;
+    var key = "&key=" + encodeURIComponent(S.googleApiKey);
+    var listUrl = "https://www.googleapis.com/drive/v3/files?orderBy=" + encodeURIComponent("createdTime desc") +
+      "&pageSize=20&q=" + encodeURIComponent("'" + S.announcementsFolderId + "' in parents and trashed = false" +
+        " and mimeType = 'application/vnd.google-apps.document'") +
+      "&fields=" + encodeURIComponent("files(id,name,createdTime)") + key;
+    fetch(listUrl)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        return Promise.all((data.files || []).map(function (f) {
+          return fetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(f.id) +
+            "/export?mimeType=" + encodeURIComponent("text/html") + key)
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (html) { return { file: f, body: docBody(html) }; })
+            .catch(function () { return null; }); // skip a document that can't be read
+        }));
+      })
+      .then(function (items) {
+        items = items.filter(Boolean);
+        if (!items.length) return; // nothing to announce: the section stays hidden
+        var ul = el("ul", { class: "mt-5 max-w-measure" });
+        items.forEach(function (it) {
+          var li = el("li", { class: "mt-3 bg-white px-5 py-4" },
+            el("p", { class: "mt-0 text-[0.9375rem] text-moss", text: fmt(new Date(it.file.createdTime), { month: "long", day: "numeric" }) }),
+            el("h3", { class: "mt-0.5 font-display text-[1.25rem] font-normal text-emerald", text: it.file.name }));
+          li.appendChild(it.body);
+          ul.appendChild(li);
+        });
+        box.appendChild(el("h2", { text: "Announcements" }));
+        box.appendChild(ul);
+        box.hidden = false;
+      })
+      .catch(function (e) { if (window.console) console.warn("Announcements could not be loaded", e); });
+  }
+
+  // Google's export of a document is full of its own fonts, sizes and colours.
+  // This rebuilds it from scratch, keeping only paragraphs, headings, lists,
+  // links, bold and italic, so it takes on the site's look and can't carry
+  // anything unsafe onto the page.
+  function docBody(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var out = el("div", { class: "mt-2" });
+    var BLOCK = {
+      P: ["p", "mt-3 max-w-none"], LI: ["li", ""],
+      UL: ["ul", "mt-3 list-disc pl-6"], OL: ["ol", "mt-3 list-decimal pl-6"],
+      H1: ["h4", "mt-4 font-bold"], H2: ["h4", "mt-4 font-bold"], H3: ["h4", "mt-4 font-bold"],
+      H4: ["h4", "mt-4 font-bold"], H5: ["h4", "mt-4 font-bold"], H6: ["h4", "mt-4 font-bold"]
+    };
+    function link(href) {
+      try {
+        var u = new URL(href, location.href);
+        if (/(^|\.)google\.com$/.test(u.hostname) && u.pathname === "/url" && u.searchParams.get("q")) {
+          u = new URL(u.searchParams.get("q"));
+        }
+        return /^(https?|mailto):$/.test(u.protocol) ? u.href : null;
+      } catch (e) { return null; }
+    }
+    function walk(node, into) {
+      node.childNodes.forEach(function (n) {
+        if (n.nodeType === 3) { into.appendChild(document.createTextNode(n.nodeValue)); return; }
+        if (n.nodeType !== 1) return;
+        var tag = n.tagName, target = into, made = null;
+        if (tag === "STYLE" || tag === "SCRIPT" || tag === "IMG") return;
+        if (tag === "BR") { into.appendChild(el("br", {})); return; }
+        if (BLOCK[tag]) {
+          made = el(BLOCK[tag][0], BLOCK[tag][1] ? { class: BLOCK[tag][1] } : {});
+        } else if (tag === "A" && link(n.getAttribute("href") || "")) {
+          made = el("a", { href: link(n.getAttribute("href")), target: "_blank", rel: "noopener" });
+        }
+        if (made) { target = made; }
+        var style = (n.getAttribute("style") || "").toLowerCase();
+        var bold = tag === "B" || tag === "STRONG" || /font-weight:\s*(bold|[6-9]00)/.test(style);
+        var italic = tag === "I" || tag === "EM" || /font-style:\s*italic/.test(style);
+        if (bold) { var s = el("strong", { class: "font-semibold" }); target.appendChild(s); target = s; }
+        if (italic) { var i = el("em", {}); target.appendChild(i); target = i; }
+        walk(n, target);
+        // drop empty paragraphs, which Google uses for blank lines
+        if (made && (made.textContent.trim() || made.querySelector("br"))) into.appendChild(made);
       });
-      box.appendChild(el("h2", { text: "Announcements" }));
-      box.appendChild(ul);
-      box.hidden = false;
-    }).catch(function (e) { if (window.console) console.warn("Announcements could not be loaded", e); });
+    }
+    walk(doc.body, out);
+    if (out.firstElementChild) out.firstElementChild.classList.remove("mt-3");
+    return out;
   }
 
   function note(text) {

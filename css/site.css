@@ -113,7 +113,30 @@ main { padding: 3rem var(--gutter) 5rem; }
   font-size: clamp(3rem, 12vw, 6.75rem);
   line-height: 0.95; letter-spacing: -0.01em;
 }
-.hero h1 img { display: block; width: min(100%, 36rem); height: auto; margin-left: -2%; }
+.logo { position: relative; display: block; width: min(100%, 36rem); margin-left: -2%; }
+.logo img { display: block; width: 100%; height: auto; }
+/* A band of light that sweeps across the lettering every few seconds. The
+   logo file itself is the mask, sized and placed to match the cropped view
+   the image shows, so the light only lands on the letters. */
+.logo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg,
+    transparent 44%, rgba(255, 200, 225, 0.5) 47%, rgba(255, 255, 255, 1) 50%,
+    rgba(180, 230, 255, 0.5) 53%, transparent 56%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  -webkit-mask: url("../wizard-of-oz-text-logo.svg") 50% 100% / 194.444% auto no-repeat;
+  mask: url("../wizard-of-oz-text-logo.svg") 50% 100% / 194.444% auto no-repeat;
+  /* Luminance keeps the light off the dark drop shadow and makes it
+     strongest on the gold rims. */
+  mask-mode: luminance;
+  animation: logo-shine 6s ease-in-out infinite;
+}
+@keyframes logo-shine {
+  0%, 62% { background-position: 160% 0; }
+  100% { background-position: -60% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .logo::after { animation: none; } }
 .hero .presents { margin: 0 0 1rem; font-size: 1.125rem; }
 .hero .facts { margin-top: 1.5rem; font-size: 1.1875rem; }
 .hero .facts span { display: block; }

@@ -4,7 +4,7 @@ window.SITE = {
   company: "The Historic Holmes Theatre",
   companyUrl: "https://www.dlccc.org/holmes-theatre/", // the footer links the company name here
   show: "The Wizard of Oz",
-  season: "Dates to be announced",
+  season: "March 4–7, 2027",
   venue: "The Historic Holmes Theatre",
 
 

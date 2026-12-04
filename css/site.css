@@ -78,6 +78,7 @@ main { padding: 3rem var(--gutter) 5rem; }
   font-size: clamp(3rem, 12vw, 6.75rem);
   line-height: 0.95; letter-spacing: -0.01em;
 }
+.hero h1 img { display: block; width: min(100%, 36rem); height: auto; margin-left: -2%; }
 .hero .presents { margin: 0 0 1rem; font-size: 1.125rem; }
 .hero .facts { margin-top: 1.5rem; font-size: 1.1875rem; }
 .hero .facts span { display: block; }

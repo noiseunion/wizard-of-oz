@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 390" role="img" aria-labelledby="title desc">
+  <title id="title">The Wizard of Oz</title>
+  <desc id="desc">A compact, faceted emerald wordmark edged with a golden yellow-brick pattern.</desc>
+  <defs>
+    <linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5c5"/><stop offset=".24" stop-color="#edc95e"/><stop offset=".52" stop-color="#c58b1e"/><stop offset=".78" stop-color="#f4d66e"/><stop offset="1" stop-color="#9a6516"/>
+    </linearGradient>
+    <linearGradient id="innerGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5c9"/><stop offset=".5" stop-color="#e4b842"/><stop offset="1" stop-color="#9a681a"/>
+    </linearGradient>
+    <pattern id="road-bricks" width="32" height="18" patternUnits="userSpaceOnUse">
+      <rect width="32" height="18" fill="#d9aa34"/>
+      <path d="M0 0h32M0 9h32M16 0v9M0 9v9" fill="none" stroke="#fff0a5" stroke-width="2"/>
+      <path d="M0 1h32M0 10h32" stroke="#f9dc75" stroke-width=".8"/>
+    </pattern>
+    <filter id="depth" x="-20%" y="-20%" width="150%" height="165%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
+      <feOffset in="blur" dx="2" dy="12" result="offset"/>
+      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.01 0 0 0 0 0.10 0 0 0 0 0.06 0 0 0 .52 0" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="face-clip">
+      <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900">
+        <text x="700" y="108" font-size="54" letter-spacing="17">THE</text>
+        <text x="700" y="237" font-size="142" letter-spacing="1">WIZARD</text>
+        <text x="700" y="344" font-size="105" letter-spacing="10">OF OZ</text>
+      </g>
+    </clipPath>
+    <style>.type{font-family:Georgia,'Times New Roman',serif;font-weight:900;text-anchor:middle}</style>
+  </defs>
+
+  <g class="type" filter="url(#depth)" paint-order="stroke fill" stroke-linejoin="round">
+    <!-- Dark offset makes the gold rim and emerald face feel raised. -->
+    <g fill="#023c29" stroke="#023c29" stroke-width="22">
+      <text x="700" y="118" font-size="54" letter-spacing="17">THE</text>
+      <text x="700" y="247" font-size="142" letter-spacing="1">WIZARD</text>
+      <text x="700" y="354" font-size="105" letter-spacing="10">OF OZ</text>
+    </g>
+    <g fill="#087144" stroke="url(#bevel)" stroke-width="18">
+      <text x="700" y="108" font-size="54" letter-spacing="17">THE</text>
+      <text x="700" y="237" font-size="142" letter-spacing="1">WIZARD</text>
+      <text x="700" y="344" font-size="105" letter-spacing="10">OF OZ</text>
+    </g>
+    <g fill="#087144" stroke="url(#road-bricks)" stroke-width="10">
+      <text x="700" y="108" font-size="54" letter-spacing="17">THE</text>
+      <text x="700" y="237" font-size="142" letter-spacing="1">WIZARD</text>
+      <text x="700" y="344" font-size="105" letter-spacing="10">OF OZ</text>
+    </g>
+    <g fill="#087144" stroke="url(#innerGold)" stroke-width="2">
+      <text x="700" y="108" font-size="54" letter-spacing="17">THE</text>
+      <text x="700" y="237" font-size="142" letter-spacing="1">WIZARD</text>
+      <text x="700" y="344" font-size="105" letter-spacing="10">OF OZ</text>
+    </g>
+  </g>
+
+  <!-- Bright and dark cut planes create a visible faceted gemstone surface. -->
+  <g clip-path="url(#face-clip)">
+    <rect width="1400" height="390" fill="#087144"/>
+    <!-- THE: small crisp facets -->
+    <path d="M480 55 700 42 920 55 830 82 700 73 565 84Z" fill="#65f0a9"/>
+    <path d="M480 55 565 84 510 115 430 94Z" fill="#baffd9"/>
+    <path d="M565 84 700 73 700 121 590 118 510 115Z" fill="#19a765"/>
+    <path d="M700 42 920 55 980 94 890 115 830 82 700 73Z" fill="#03492f"/>
+    <path d="M590 118 700 121 830 82 890 115 700 145 510 115Z" fill="#0a5c3b"/>
+    <!-- WIZARD: strong broad triangular cuts -->
+    <path d="M160 113 335 120 500 145 700 111 870 145 1065 119 1240 126 1140 183 1240 238 1040 261 865 228 700 272 525 228 360 260 160 235 260 183Z" fill="#28c679" opacity=".76"/>
+    <path d="M160 113 335 120 500 145 425 184 260 183Z" fill="#c0ffe0" opacity=".92"/>
+    <path d="M335 120 500 145 425 184 525 228 360 260 260 183Z" fill="#49e69a" opacity=".88"/>
+    <path d="M500 145 700 111 700 183 590 226 525 228 425 184Z" fill="#087246" opacity=".9"/>
+    <path d="M700 111 870 145 825 184 700 183Z" fill="#b3ffd5" opacity=".78"/>
+    <path d="M700 183 825 184 865 228 700 272 590 226Z" fill="#034b32" opacity=".9"/>
+    <path d="M870 145 1065 119 1140 183 960 184 825 184Z" fill="#50df91" opacity=".88"/>
+    <path d="M1065 119 1240 126 1140 183 1240 238 1040 261 960 184Z" fill="#035235" opacity=".92"/>
+    <path d="M360 260 525 228 590 226 700 272 865 228 960 184 1040 261 1240 238 1185 290 700 304 215 286Z" fill="#012f23" opacity=".72"/>
+    <!-- OF OZ: same gem treatment at the smaller scale -->
+    <path d="M390 254 555 246 700 268 855 246 1010 258 1110 300 1010 350 700 369 390 350 290 300Z" fill="#20bb70" opacity=".76"/>
+    <path d="M390 254 555 246 700 268 600 302 450 352 290 300Z" fill="#b4ffda" opacity=".88"/>
+    <path d="M555 246 700 268 700 369 600 302Z" fill="#087146" opacity=".92"/>
+    <path d="M700 268 855 246 1010 258 930 302 700 369Z" fill="#5be69a" opacity=".82"/>
+    <path d="M855 246 1010 258 1110 300 1010 350 930 302Z" fill="#034c32" opacity=".92"/>
+    <path d="M290 300 390 350 700 369 1010 350 1110 300 1160 380 700 390 240 380Z" fill="#012f23" opacity=".7"/>
+    <!-- Cut edges catch light -->
+    <g fill="none" stroke="#d4ffe6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".82">
+      <path d="M480 55 700 42 920 55M565 84 700 73 830 82"/>
+      <path d="M335 120 500 145 700 111 870 145 1065 119"/>
+      <path d="M260 183 425 184 525 228 590 226 700 183 825 184 960 184 1140 183"/>
+      <path d="M360 260 525 228 700 272 865 228 1040 261"/>
+      <path d="M390 254 555 246 700 268 855 246 1010 258"/>
+      <path d="M450 352 600 302 700 369 930 302 1010 350"/>
+    </g>
+  </g>
+</svg>

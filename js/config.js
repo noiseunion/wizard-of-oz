@@ -22,7 +22,7 @@ window.SITE = {
 
   // Schedule: the calendar ID from Google Calendar settings,
   // under "Integrate calendar". It usually looks like an email address.
-  calendarId: "c_711134577cf726514110270d292d9e704ebab87f3a880ab5897eeb1b784d1651@group.calendar.google.com",
+  calendarId: "3406ef9ae7a690c66418db1b57c91509f92fcb4da1713c7512ba22179dbf38c7@group.calendar.google.com",
   timezone: "America/Chicago",
 
   // Key dates on the home page come from the calendar: every upcoming event

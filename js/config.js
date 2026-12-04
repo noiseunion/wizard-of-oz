@@ -21,7 +21,7 @@ window.SITE = {
   // Cast list: the long ID from the Google Sheet's address
   // (docs.google.com/spreadsheets/d/THIS_PART/edit).
   // The sheet needs a header row with Role and Name, and optionally Group.
-  castSheetId: "",
+  castSheetId: "13Y0HlTXEcxInCyKseoYs0u_yQ4siw8PawJVPqWWutec",
   castSheetTab: "", // tab name; leave "" to use the first tab
 
   // Schedule: the calendar ID from Google Calendar settings,
@@ -32,9 +32,9 @@ window.SITE = {
   // Rehearsal materials: one Drive folder per section. The ID is the last
   // part of the folder's address (drive.google.com/drive/folders/THIS_PART).
   materials: [
-    { title: "Vocal practice tracks", blurb: "Practice tracks for each vocal line.", folderId: "" },
-    { title: "Dance videos", blurb: "Choreography videos to practice with at home.", folderId: "" },
-    { title: "Show materials", blurb: "Forms, handouts and anything else the directors share.", folderId: "" }
+    { title: "Vocal practice tracks", blurb: "Practice tracks for each vocal line.", folderId: "" }, // folder is created, not yet shared: 1jFEdxr-O82_PE6tXy9x77kYhgy1kZMEh,
+    { title: "Dance videos", blurb: "Choreography videos to practice with at home.", folderId: "" } /* folder is created, not yet shared: 1AjNk3wf2kk7AJuZ3fVuBq7xBN6JoJEN1 */,
+    { title: "Show materials", blurb: "Forms, handouts and anything else the directors share.", folderId: "" } /* folder is created, not yet shared: 1X5itdp_19pvD1O3EhddEa0AIyRu79wKA */
   ],
 
   // Shown in the footer. Leave email "" to hide the line.

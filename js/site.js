@@ -128,7 +128,7 @@
     if (iRole < 0 || iName < 0) { iRole = 0; iName = 1; iGroup = -1; body = rows; }
     var groups = [], index = {};
     body.forEach(function (r) {
-      if (!r[iRole] && !r[iName]) return;
+      if (!r[iName]) return; // a role with no name yet stays off the site
       var g = iGroup >= 0 ? (r[iGroup] || "") : "";
       if (!(g in index)) { index[g] = groups.length; groups.push({ name: g, rows: [] }); }
       groups[index[g]].rows.push(r);

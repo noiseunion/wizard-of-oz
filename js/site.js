@@ -76,9 +76,9 @@
       // The negative margin is a share of the picture's own width, so the bar
       // covers the same slice of it at every screen size.
       footer.appendChild(el("div", { class: "mx-auto max-w-[64rem]" }, el("img", {
-        src: "emerald-city-cel-shaded-responsive.svg", alt: "", "aria-hidden": "true",
+        src: "emerald-city.png", alt: "", "aria-hidden": "true",
         width: "1400", height: "467", loading: "lazy",
-        class: "-mb-[4.5%] block h-auto w-full"
+        class: "-mb-[5.5%] block h-auto w-full"
       })));
       var bar = el("div", { class: "relative bg-deep px-gutter py-8" });
       var line = el("p", { class: "mt-0 max-w-none" });

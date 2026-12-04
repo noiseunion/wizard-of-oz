@@ -72,28 +72,34 @@
     var footer = byId("site-footer");
     if (footer) {
       var bar = el("div", { class: "bg-deep px-gutter py-8" });
-      // The company's logo, linked to its site, with the show named beneath.
-      // Without a logo the company's name is shown as text instead.
+      // The company's logo, linked to its site. Without a logo the company's
+      // name is shown as text instead.
+      var row = el("div", { class: "flex flex-wrap items-center justify-between gap-x-8 gap-y-4" });
       if (S.companyLogo) {
         var logo = el("img", {
           src: S.companyLogo, alt: S.company || "", width: "399", height: "112",
-          class: "-ml-[0.95rem] block h-auto w-[12.5rem]"
+          class: "-ml-[0.65rem] block h-auto w-[8.5rem]"
         });
-        bar.appendChild(S.companyUrl
+        row.appendChild(S.companyUrl
           ? el("a", { href: S.companyUrl, class: "inline-block focus-visible:outline-gold" }, logo)
           : logo);
-        bar.appendChild(el("p", { class: "mt-3 max-w-none", text: "presents " + (S.show || "") }));
       } else {
-        var line = el("p", { class: "mt-0 max-w-none" });
-        line.appendChild(S.companyUrl
+        row.appendChild(S.companyUrl
           ? el("a", { href: S.companyUrl, text: S.company || "", class: "text-gold hover:text-white focus-visible:outline-gold" })
-          : document.createTextNode(S.company || ""));
-        line.appendChild(document.createTextNode(" presents " + (S.show || "")));
-        bar.appendChild(line);
+          : el("span", { text: S.company || "" }));
       }
+      var credit = S.builtBy || {};
+      if (credit.name) {
+        var by = el("p", { class: "mt-0 max-w-none", text: "Website built by " });
+        by.appendChild(credit.url
+          ? el("a", { href: credit.url, text: credit.name, class: "text-gold hover:text-white focus-visible:outline-gold" })
+          : document.createTextNode(credit.name));
+        row.appendChild(by);
+      }
+      bar.appendChild(row);
       var c = S.contact || {};
       if (c.email) {
-        var p = el("p", { class: "mt-1 max-w-none", text: "Questions? Contact " + (c.name ? c.name + " at " : "") });
+        var p = el("p", { class: "mt-4 max-w-none", text: "Questions? Contact " + (c.name ? c.name + " at " : "") });
         p.appendChild(el("a", { href: "mailto:" + c.email, text: c.email, class: "text-gold hover:text-white focus-visible:outline-gold" }));
         bar.appendChild(p);
       }

@@ -49,6 +49,9 @@ window.SITE = {
     { title: "Show materials", blurb: "Forms, handouts and anything else the directors share.", folderId: "1X5itdp_19pvD1O3EhddEa0AIyRu79wKA" }
   ],
 
+  // Credit shown in the footer. Leave name "" to hide it.
+  builtBy: { name: "RWX Consulting", url: "https://rwx.services" },
+
   // Shown in the footer. Leave email "" to hide the line.
   contact: { name: "", email: "" }
 };

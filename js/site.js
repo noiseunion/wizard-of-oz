@@ -80,6 +80,20 @@
     });
   }
 
+  // ---- Home: the holographic sheen follows the pointer ----
+  function holo() {
+    var hero = document.querySelector(".hero");
+    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+      hero.classList.add("holo-live");
+      hero.style.setProperty("--hx", x + "%");
+      hero.style.setProperty("--hy", y + "%");
+    });
+    hero.addEventListener("pointerleave", function () { hero.classList.remove("holo-live"); });
+  }
+
   // ---- Home: key dates, read from labelled calendar events ----
   var COLORS = { lavender: "1", sage: "2", grape: "3", flamingo: "4", banana: "5", tangerine: "6",
     peacock: "7", graphite: "8", blueberry: "9", basil: "10", tomato: "11" };
@@ -297,5 +311,5 @@
     });
   }
 
-  chrome(); road(); announcements(); keyDates(); cast(); schedule(); materials();
+  chrome(); road(); holo(); announcements(); keyDates(); cast(); schedule(); materials();
 })();

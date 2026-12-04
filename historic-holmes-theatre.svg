@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 399 112" width="399" height="112" role="img" aria-labelledby="hht-title">
+<title id="hht-title">Historic Holmes Theatre</title>
+<!-- A vector redraw of the theatre's wordmark, traced by measurement from the
+     official 399x112 image. Drawn in white for dark backgrounds. -->
+<defs><clipPath id="hht-band"><rect x="0" y="5" width="399" height="54.5"/></clipPath></defs>
+<g fill="none" stroke="#fff" stroke-linejoin="miter" stroke-miterlimit="10">
+  <g clip-path="url(#hht-band)">
+    <path stroke-width="5" d="M29.5 7V59M42.5 7V59 M56.5 7V59 M80 9.5L75.5 9.5Q69.5 9.5 69.5 16L69.5 22.5Q69.5 26 71 29L78 41.5Q79.5 44.5 79.5 47.5L79.5 50.5Q79.5 56.5 73.5 56.5L67 56.5 M87 9.5H103M95.5 7V59 M135.5 7V59M135.5 9.5H140Q146.5 9.5 146.5 17V35Q146.5 43.5 139 43.5H135.5 M161.5 7V59 M185 11.5Q183.5 8 181 8Q174.5 8 174.5 20V45Q174.5 57 181 57Q183.5 57 185 53.5 M210.5 7V59M222.5 7V59 M271.5 7V59M271.5 56.5H281 M294.5 7V59M311.5 7V59 M330.5 7V59M330.5 9.5H340M330.5 56.5H340 M363 9.5L358.5 9.5Q352.5 9.5 352.5 16L352.5 22.5Q352.5 26 354 29L361 41.5Q362.5 44.5 362.5 47.5L362.5 50.5Q362.5 56.5 356.5 56.5L350 56.5"/>
+    <ellipse stroke-width="5" cx="115.5" cy="32.5" rx="7" ry="24.5"/>
+    <ellipse stroke-width="5" cx="247.5" cy="32.5" rx="7" ry="24.5"/>
+    <path stroke-width="4" d="M29.5 44H42.5M210.5 44H222.5M330.5 44H338.5"/>
+    <path stroke-width="5.6" d="M138.5 42L153 62"/>
+    <path fill="#fff" stroke="none" d="M297 7H300.8L303 42L305.2 7H309L303 52Z"/>
+  </g>
+  <path stroke-width="3" d="M117 79.5H131M124 78V102 M139.5 78V102M153.500 78V102M139.5 88.5H153.5 M166.5 78V102M166.5 79.5H179M166.5 88.5H176.500M166.5 100.5H179 M214 79.5H228M221 78V102 M237.5 78V102M237.5 79.5H244.500Q249.5 79.5 249.5 84.5Q249.5 89.5 244.5 89.5H237.5M243 89.5L250 102 M261.5 78V102M261.5 79.5H274M261.5 88.5H271.500M261.5 100.5H274"/>
+  <path stroke-width="3" d="M187.500 102L197.5 78.500L207.5 102M191.500 94.500H203.500"/>
+  <path stroke-width="3" d="M26 88.5H104M287 88.5H366"/>
+  <path stroke-width="2" d="M47 83H104M47 94H104M287 83H345M287 94H345"/>
+</g>
+</svg>

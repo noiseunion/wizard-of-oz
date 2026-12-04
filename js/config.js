@@ -3,7 +3,7 @@
 window.SITE = {
   company: "The Historic Holmes Theatre",
   companyUrl: "https://www.dlccc.org/holmes-theatre/", // the footer logo links here
-  companyLogo: "historic-holmes-theatre.png", // logo shown in white in the footer; "" shows the name as text
+  companyLogo: "historic-holmes-theatre.svg", // white logo shown in the footer; "" shows the name as text
   show: "The Wizard of Oz",
   season: "March 4–7, 2027",
   venue: "The Historic Holmes Theatre",

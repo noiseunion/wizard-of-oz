@@ -72,13 +72,13 @@
     var footer = byId("site-footer");
     if (footer) {
       var bar = el("div", { class: "bg-deep px-gutter py-8" });
-      // The company's logo, linked to its site. Without a logo the company's
-      // name is shown as text instead.
+      // The company's logo, linked to its site, turned white to sit on the dark
+      // footer. Without a logo the company's name is shown as text instead.
       var row = el("div", { class: "flex flex-wrap items-center justify-between gap-x-8 gap-y-4" });
       if (S.companyLogo) {
         var logo = el("img", {
           src: S.companyLogo, alt: S.company || "", width: "399", height: "112",
-          class: "-ml-[0.65rem] block h-auto w-[8.5rem]"
+          class: "-ml-[0.8rem] block h-auto w-[10rem] brightness-0 invert"
         });
         row.appendChild(S.companyUrl
           ? el("a", { href: S.companyUrl, class: "inline-block focus-visible:outline-gold" }, logo)

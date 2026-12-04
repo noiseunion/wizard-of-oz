@@ -8,9 +8,11 @@ window.SITE = {
   venue: "Venue to be announced",
 
 
-  // Short notices on the home page. Newest first. Example:
-  // { date: "Jan 12", text: "Cast list is posted." }
-  announcements: [],
+  // Announcements on the home page: a Google Sheet with a header row of
+  // Date and Announcement. The newest row (the bottom one) shows first, and
+  // the section is hidden when the sheet has no rows.
+  announcementsSheetId: "1W1UgeVd4KppNczzc2YhtfxmKNzdyHK5aNgpsAvWPSkc",
+  announcementsSheetTab: "", // tab name; leave "" to use the first tab
 
   // Cast list: the long ID from the Google Sheet's address
   // (docs.google.com/spreadsheets/d/THIS_PART/edit).

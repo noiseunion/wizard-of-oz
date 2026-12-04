@@ -140,20 +140,39 @@
       .catch(function (e) { if (window.console) console.warn("Key dates could not be loaded", e); });
   }
 
-  // ---- Home: announcements ----
-  function home() {
+  // ---- Home: announcements, read from a Google Sheet ----
+  function sheetCsv(id, tab) {
+    var url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(id) +
+      "/gviz/tq?tqx=out:csv&headers=1" + (tab ? "&sheet=" + encodeURIComponent(tab) : "");
+    return fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (text) {
+        if (/^\s*</.test(text)) throw new Error("not shared");
+        return parseCsv(text);
+      });
+  }
+
+  function announcements() {
     var box = byId("announcements");
-    if (box && (S.announcements || []).length) {
+    if (!box || !S.announcementsSheetId) return;
+    sheetCsv(S.announcementsSheetId, S.announcementsSheetTab).then(function (rows) {
+      if (!rows.length) return;
+      var head = rows[0].map(function (h) { return h.toLowerCase(); });
+      var iDate = head.indexOf("date"), iText = head.indexOf("announcement");
+      if (iText < 0) return;
+      // New rows are added at the bottom of the sheet, so show the last first.
+      var items = rows.slice(1).filter(function (r) { return r[iText]; }).reverse();
+      if (!items.length) return; // nothing to announce: the section stays hidden
       var ul = el("ul", { class: "notices" });
-      S.announcements.forEach(function (n) {
+      items.forEach(function (r) {
         ul.appendChild(el("li", {},
-          n.date ? el("span", { class: "notice-date", text: n.date }) : null,
-          el("span", { text: n.text })));
+          iDate >= 0 && r[iDate] ? el("span", { class: "notice-date", text: r[iDate] }) : null,
+          el("span", { text: r[iText] })));
       });
       box.appendChild(el("h2", { text: "Announcements" }));
       box.appendChild(ul);
       box.hidden = false;
-    }
+    }).catch(function (e) { if (window.console) console.warn("Announcements could not be loaded", e); });
   }
 
   function note(text) { return el("p", { class: "empty", text: text }); }
@@ -209,16 +228,11 @@
       box.appendChild(note("The cast list hasn't been posted yet. Check back after auditions."));
       return;
     }
-    var url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(S.castSheetId) +
-      "/gviz/tq?tqx=out:csv" + (S.castSheetTab ? "&sheet=" + encodeURIComponent(S.castSheetTab) : "");
     var loading = note("Loading the cast list.");
     box.appendChild(loading);
-    fetch(url)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (text) {
-        if (/^\s*</.test(text)) throw new Error("not shared");
+    sheetCsv(S.castSheetId, S.castSheetTab)
+      .then(function (rows) {
         loading.remove();
-        var rows = parseCsv(text);
         if (rows.length) renderCast(box, rows);
         else box.appendChild(note("The cast list hasn't been posted yet."));
       })
@@ -283,5 +297,5 @@
     });
   }
 
-  chrome(); road(); home(); keyDates(); cast(); schedule(); materials();
+  chrome(); road(); announcements(); keyDates(); cast(); schedule(); materials();
 })();

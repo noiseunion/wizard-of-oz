@@ -1,7 +1,7 @@
 // Everything that changes from production to production lives here.
 // Leave an ID as "" and that part of the site shows a "not posted yet" note.
 window.SITE = {
-  company: "Your Theater Company",
+  company: "The Historic Holmes Theatre",
   show: "The Wizard of Oz",
   season: "Dates to be announced",
   venue: "Venue to be announced",
